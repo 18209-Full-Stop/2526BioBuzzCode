@@ -12,15 +12,15 @@ import org.firstinspires.ftc.teamcode.robotCode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.robotCode.subsystems.FlyWheel;
 
 import com.pedropathing.ivy.Scheduler;
+
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.repeat;
 
 @TeleOp
-public class testRED extends OpMode{
+public class testRED extends OpMode {
     //Variables
     private double polSpeed = -0.7;
     private double necSpeed = -0.7;
-
     //Create follower
     private Follower follower;
 
@@ -42,6 +42,16 @@ public class testRED extends OpMode{
         } else { //otherwise turns intake off
             intake.setPower(0);
         }
+
+        // intake replacement code (to remove the edge case)
+        // if ((gamepad2.left_trigger >= 0.5) && !(gamepad2.right_trigger >= 0.5)) {
+        //    intake.setPower(1);
+        // } else if (!(gamepad2.left_trigger >= 0.5) && (gamepad2.right_trigger >= 0.5)) {
+        //    intake.setPower(-1);
+        // } else {
+        //    intake.setPower(0);
+        // }
+
 
         //REAL pollen code for launching
 //        if (gamepad2.x) { //runs pollen flywheel
@@ -81,52 +91,74 @@ public class testRED extends OpMode{
 //        }
 
         //Manual code to run flywheel nectar
-        if (gamepad2.x){
+        if (gamepad2.x) {
             flyWheel.setPowerNec(necSpeed);
-        } else if (!flyWheel.isLaunchingNec){
+        } else if (!flyWheel.isLaunchingNec) {
             flyWheel.setPowerNec(0);
         }
 
         //Manual code to run flywheel pollen
-        if (gamepad2.b){
+        if (gamepad2.b) {
             flyWheel.setPowerPol(polSpeed);
-        } else if (!flyWheel.isLaunchingPol){
+        } else if (!flyWheel.isLaunchingPol) {
             flyWheel.setPowerPol(0);
         }
 
         //Resets heading when pressed
-        if (gamepad1.left_bumper){
+        if (gamepad1.left_bumper) {
             follower.setPose(new Pose(follower.pose().x(), follower.pose().y(), 0));
         }
+
+        // speed increment code (to remove the edge case)
+        // if ((gamepad2.dpadUpWasPressed()) && !(gamepad2.dpadDownWasPressed()) && !(polSpeed >= 1.0)) {
+        //     polSpeed += 0.1;
+        // } else if (!(gamepad2.dpadUpWasPressed()) && (gamepad2.dpadDownWasPressed()) && !(polSpeed <= 0.1)){
+        //     polSpeed -= 0.1;
+        // }
+        // ---------------------------------------------------------------------------------------------------
+        // if ((gamepad2.dpadRightWasPressed()) && !(gamepad2.dpadLeftWasPressed()) && !(necSpeed >= 1.0)) {
+        //     necSpeed += 0.1;
+        // } else if (!(gamepad2.dpadRightWasPressed()) && (gamepad2.dpadLeftWasPressed()) && !(polSpeed <= 0.1)){
+        //     necSpeed -= 0.1;
+        // }
+
 
         //Increments speed of pollen flywheel
         if (gamepad2.dpadUpWasPressed() && !(polSpeed >= 1.0)) {
             polSpeed += 0.1;
-        } else if(gamepad2.dpadDownWasPressed() && !(polSpeed <= 0.1)){
+        } else if (gamepad2.dpadDownWasPressed() && !(polSpeed <= 0.1)) {
             polSpeed -= 0.1;
         }
 
         //Increments speed of nectar flywheel
         if (gamepad2.dpadRightWasPressed() && !(necSpeed >= 1.0)) {
             necSpeed += 0.1;
-        } else if(gamepad2.dpadLeftWasPressed() && !(necSpeed <= 0)){
+        } else if (gamepad2.dpadLeftWasPressed() && !(necSpeed <= 0)) {
             necSpeed -= 0.1;
         }
 
+        //split the if statement
+        // if (gamepad2.y){
+        //     necSpeed = 0.7;
+        // }
+        // if (gamepad2.a){
+        //     polSpeed = 0.7;
+        // }
+
         //resets necSpeed
-        if (gamepad2.y){
+        if (gamepad2.y) {
             necSpeed = 0.7;
-        } else if (gamepad2.a){ //resets polSpeed
+        } else if (gamepad2.a) { //resets polSpeed
             polSpeed = 0.7;
         }
 
-        if (gamepad2.right_bumper){
+        if (gamepad2.right_bumper) {
             intake.setPolPos(0.2);
         } else {
             intake.setPolPos(0.5);
         }
 
-        if (gamepad2.left_bumper){
+        if (gamepad2.left_bumper) {
             intake.setNecPos(0.2);
         } else {
             intake.setNecPos(0.5);
