@@ -166,9 +166,9 @@ public class testRED extends OpMode {
 
         //PedroPathing drive
         DrivePowers powers = ManualDrive.fieldCentric(
+                -gamepad1.left_stick_x,
                 -gamepad1.left_stick_y,
-                gamepad1.left_stick_x,
-                gamepad1.right_stick_x,
+                -gamepad1.right_stick_y,
                 //added the 90 degrees rotation 4 red alliance
                 follower.pose().heading()
         );
