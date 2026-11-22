@@ -29,8 +29,8 @@ public class testServoRun extends OpMode{
     @Override
     public void loop() {
         //Intake
-        if (gamepad2.left_bumper) { //left bumper gets artifacts out (brings them down)
-            intake.setPolPos(0.5);
+        if (gamepad2.left_bumper) { //left bumper gets artifacts out (brings them down) down
+            intake.setPolPos(0.42);
         } else if (gamepad2.right_bumper) { //right bumper puts them up
             intake.setPolPos(0);
         }

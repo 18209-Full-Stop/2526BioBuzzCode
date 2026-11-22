@@ -23,10 +23,10 @@ public class startParkBlue extends LinearOpMode{
 
         private final PoseFactory poseFactory = PoseFactory.degrees();
 
-        private final Pose start = poseFactory.of(132, 72, 90);
-        private final Pose path1 = poseFactory.of(120, 72, 180);
-        private final Pose point2 = poseFactory.of(120, 36, 180);
-        private final Pose point3 = poseFactory.of(132, 36, 180);
+        private final Pose start = poseFactory.of(132, 72, 0);
+        private final Pose path1 = poseFactory.of(120, 72, 0);
+        private final Pose point2 = poseFactory.of(120, 36, 0);
+        private final Pose point3 = poseFactory.of(132, 36, 0);
 
         // Autonomous routine
         public Command autoRoutine() {

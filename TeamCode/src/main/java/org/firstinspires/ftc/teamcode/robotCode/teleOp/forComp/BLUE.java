@@ -16,9 +16,9 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.repeat;
 
 @TeleOp
-public class testRED extends OpMode{
+public class BLUE extends OpMode{
     //Variables
-    private double polSpeed = -0.7;
+    private double polSpeed = 0.7;
     private double necSpeed = -0.7;
 
     //Create follower
@@ -108,9 +108,9 @@ public class testRED extends OpMode{
 
         //Increments speed of nectar flywheel
         if (gamepad2.dpadRightWasPressed() && !(necSpeed >= 1.0)) {
-            necSpeed += 0.1;
-        } else if(gamepad2.dpadLeftWasPressed() && !(necSpeed <= 0)){
             necSpeed -= 0.1;
+        } else if(gamepad2.dpadLeftWasPressed() && !(necSpeed <= 0)){
+            necSpeed += 0.1;
         }
 
         //resets necSpeed
@@ -121,31 +121,34 @@ public class testRED extends OpMode{
         }
 
         if (gamepad2.right_bumper){
-            intake.setPolPos(0.2);
-        } else {
-            intake.setPolPos(0.5);
+            intake.polGateOpen();
+        } else if ((intake.polGate.getPosition() != 0.42)){
+            intake.polGateClose();
         }
 
         if (gamepad2.left_bumper){
-            intake.setNecPos(0.2);
-        } else {
-            intake.setNecPos(0.5);
+            intake.necGateOpen();
+        } else if ((intake.necGate.getPosition() != 0)){
+            intake.necGateClose();
         }
 
         //PedroPathing drive
         DrivePowers powers = ManualDrive.fieldCentric(
-                -gamepad1.left_stick_y,
-                gamepad1.left_stick_x,
+                gamepad1.left_stick_x, //made non-negative, then negative again swapped x and y for first two, made non neg again
+                -gamepad1.left_stick_y, //made neg, then left and right mixed up
                 gamepad1.right_stick_x,
                 //added the 90 degrees rotation 4 red alliance
                 follower.pose().heading()
         );
         ManualDrive.driveOrHold(follower, powers);
         follower.update();
+
+        telemetry.update();
     }
 
     @Override
     public void init() {
+
         //Ivy commands reset
         Scheduler.reset();
 

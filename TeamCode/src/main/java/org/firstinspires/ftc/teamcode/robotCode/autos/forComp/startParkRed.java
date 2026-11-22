@@ -22,7 +22,7 @@ public class startParkRed extends LinearOpMode{
 
         private final PoseFactory poseFactory = PoseFactory.degrees();
 
-        private final Pose start = poseFactory.of(10, 72, 90);
+        private final Pose start = poseFactory.of(10, 72, 0);
         private final Pose path1 = poseFactory.of(20, 72, 0);
         private final Pose point2 = poseFactory.of(20, 108, 0);
         private final Pose point3 = poseFactory.of(10, 108, 0);

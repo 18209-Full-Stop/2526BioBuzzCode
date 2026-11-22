@@ -11,14 +11,14 @@ import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.tel
 
 public class Intake {
     private DcMotor intake;
-    private Servo necGate;
-    private Servo polGate;
+    public Servo necGate;
+    public Servo polGate;
 
     //Variables
     final double gatePosDownNec = 0;
-    final double gatePosUpNec = 0.2;
-    final double gatePosDownPol = 1;
-    final double gatePosUpPol = 0.5;
+    final double gatePosUpNec = 0.8;
+    final double gatePosDownPol = 0.42;
+    final double gatePosUpPol = 0;
     public ElapsedTime runtime = new ElapsedTime();
 
     public Intake(HardwareMap hardwareMap) {
