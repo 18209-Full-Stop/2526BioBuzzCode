@@ -43,43 +43,6 @@ public class BLUE extends OpMode{
             intake.setPower(0);
         }
 
-        //REAL pollen code for launching
-//        if (gamepad2.x) { //runs pollen flywheel
-//            schedule(flyWheel.workLaunch(1,1.5,false,true));
-//        }
-//
-//        //REAL nectar code for launching
-//        if (gamepad2.b) { //runs pollen flywheel
-//            schedule(flyWheel.workLaunch(1,1.5,true,false));
-//        }
-
-        //FlyWheel
-//        if (gamepad2.x) { //runs pollen flywheel
-//            flyWheel.setPowerPol(1);
-//        } else { //turns off
-//            flyWheel.setPowerPol(0);
-//        }
-
-//        if (gamepad2.b) { //runs nectar flywheel
-//            flyWheel.setPowerNec(1);
-//        } else { //turns off
-//            flyWheel.setPowerNec(0);
-//        }
-
-        //Pollen code for gate
-//        if (gamepad2.left_trigger >= 0.5){
-//            flyWheel.openPol();
-//        } else if(!flyWheel.isOpenPol){
-//            flyWheel.closePol();
-//        }
-
-        //Nectar code for gate
-//        if (gamepad2.right_trigger >= 0.5){
-//            flyWheel.openNec();
-//        } else if(!flyWheel.isOpenNec){
-//            flyWheel.closeNec();
-//        }
-
         //Manual code to run flywheel nectar
         if (gamepad2.x){
             flyWheel.setPowerNec(necSpeed);
