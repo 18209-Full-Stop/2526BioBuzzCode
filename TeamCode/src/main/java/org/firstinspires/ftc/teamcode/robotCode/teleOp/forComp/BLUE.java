@@ -133,7 +133,7 @@ public class BLUE extends OpMode{
         }
 
         //PedroPathing drive
-        DrivePowers powers = ManualDrive.fieldCentric(
+        DrivePowers powers = ManualDrive.fieldCentric( //working now
                 gamepad1.left_stick_x, //made non-negative, then negative again swapped x and y for first two, made non neg again
                 -gamepad1.left_stick_y, //made neg, then left and right mixed up
                 gamepad1.right_stick_x,
