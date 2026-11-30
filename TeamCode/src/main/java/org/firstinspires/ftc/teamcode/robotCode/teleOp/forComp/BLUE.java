@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.robotCode.teleOp.forComp;
 
+import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.ManualDrive;
@@ -111,7 +112,6 @@ public class BLUE extends OpMode{
 
     @Override
     public void init() {
-
         //Ivy commands reset
         Scheduler.reset();
 
@@ -120,6 +120,10 @@ public class BLUE extends OpMode{
         flyWheel = new FlyWheel(hardwareMap);
 
         follower = Constants.create(hardwareMap);
+        PoseFactory p = PoseFactory.degrees();
+        Pose startPose = p.of(0, 0, 0);
+        follower.setPose(startPose);
+
 
         //Runs commands; commented out for now
 //        Scheduler.execute();
