@@ -34,6 +34,14 @@ public class BLUE extends OpMode{
         //Telemetry info
         telemetry.addData("polSpeed", polSpeed);
         telemetry.addData("necSpeed", necSpeed);
+        telemetry.addData("Is busy (holding)", follower.isBusy());
+        telemetry.addData("heading", Math.toDegrees(follower.pose().heading()));
+        telemetry.addData("gamepad1 left stick x", gamepad1.left_stick_x);
+        telemetry.addData("gamepad1 left stick y", gamepad1.left_stick_y);
+        telemetry.addData("gamepad1 right stick x", gamepad1.right_stick_x);
+
+
+        telemetry.update();
 
         //Intake
         if (gamepad2.left_trigger >= 0.5) { //left bumper gets artifacts out (brings them down)
@@ -96,19 +104,16 @@ public class BLUE extends OpMode{
             intake.necGateClose();
         }
 
+
         //PedroPathing drive
         DrivePowers powers = ManualDrive.fieldCentric( //working now
-                gamepad1.left_stick_x, //made non-negative, then negative again swapped x and y for first two, made non neg again
-                -gamepad1.left_stick_y, //made neg, then left and right mixed up
-                gamepad1.right_stick_x,
-                //added the 90 degrees rotation 4 red alliance
+                Math.abs(gamepad1.left_stick_x) > 0.05 ? gamepad1.left_stick_x : 0.0, //made non-negative, then negative again swapped x and y for first two, made non neg again
+                Math.abs(gamepad1.left_stick_y) > 0.05 ? -gamepad1.left_stick_y : 0.0,
+                Math.abs(gamepad1.right_stick_x) > 0.05 ? gamepad1.right_stick_x : 0.0,
                 follower.pose().heading()
         );
         ManualDrive.driveOrHold(follower, powers);
         follower.update();
-
-        telemetry.update();
-        //test
     }
 
     @Override
