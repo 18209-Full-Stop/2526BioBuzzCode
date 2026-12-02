@@ -113,19 +113,20 @@ public class BLUEFixIssue extends OpMode{
             DrivePowers powers = ManualDrive.fieldCentric( //working now
                     Math.abs(gamepad1.left_stick_x) > 0.05 ? gamepad1.left_stick_x : 0.0, //made non-negative, then negative again swapped x and y for first two, made non neg again
                     Math.abs(gamepad1.left_stick_y) > 0.05 ? -gamepad1.left_stick_y : 0.0,
-                    Math.abs(gamepad1.right_stick_x) > 0.05 ? gamepad1.right_stick_x : 0.0,
+                    Math.abs(gamepad1.right_stick_x) > 0.05 ? -gamepad1.right_stick_x : 0.0, //made negative
                     follower.pose().heading()
             );
             ManualDrive.driveOrHold(follower, powers);
             follower.update();
         } else {
-            follower.manual(
+            DrivePowers powers = ManualDrive.fieldCentric(
                     gamepad1.left_stick_x,
                     -gamepad1.left_stick_y,
-                    gamepad1.right_stick_x
+                    gamepad1.right_stick_x,
+                    follower.pose().heading()
             );
+            follower.manual(powers);
             follower.update();
-
         }
     }
 
