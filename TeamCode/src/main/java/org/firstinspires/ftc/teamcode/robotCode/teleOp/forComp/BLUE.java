@@ -20,7 +20,7 @@ import static com.pedropathing.ivy.groups.Groups.repeat;
 public class BLUE extends OpMode{
     //Variables
     private double polSpeed = 0.7;
-    private double necSpeed = -0.7;
+    private double necSpeed = 0.7;
 
     //Create follower
     private Follower follower;

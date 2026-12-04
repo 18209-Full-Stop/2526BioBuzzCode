@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.robotCode.teleOp.forComp;
+package org.firstinspires.ftc.teamcode.robotCode.teleOp.practice;
 
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;

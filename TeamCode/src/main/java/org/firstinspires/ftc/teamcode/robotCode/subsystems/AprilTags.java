@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.robotCode.subsystems;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.Range;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -15,6 +16,7 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 import org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 
 
@@ -53,10 +55,10 @@ public class AprilTags {
 
     public AprilTags(HardwareMap hardwareMap) {
         initAprilTag();
-        frontLeft = hardwareMap.get(DcMotor.class, "front_left_drive");
-        frontRight = hardwareMap.get(DcMotor.class, "front_right_drive");
-        backLeft = hardwareMap.get(DcMotor.class, "back_left_drive");
-        backRight = hardwareMap.get(DcMotor.class, "back_right_drive");
+        frontLeft = hardwareMap.get(DcMotor.class, "frontLeft");
+        frontRight = hardwareMap.get(DcMotor.class, "frontRight");
+        backLeft = hardwareMap.get(DcMotor.class, "backLeft");
+        backRight = hardwareMap.get(DcMotor.class, "backRight");
 
         frontLeft.setDirection(DcMotor.Direction.REVERSE);
         backLeft.setDirection(DcMotor.Direction.REVERSE);
@@ -75,7 +77,7 @@ public class AprilTags {
         // to 'get' must match the names assigned during the robot configuration.
         // step (using the FTC Robot Controller app on the phone).
 
-        setManualExposure(6, 250);  // Use low exposure time to reduce motion blur
+          // Use low exposure time to reduce motion blur
 
             targetFound = false;
 
@@ -85,7 +87,7 @@ public class AprilTags {
 
                 if (detection instanceof AprilTagClusterDetection) {
                     AprilTagClusterDetection clusterDet = (AprilTagClusterDetection) detection;
-                        if (DESIRED_CLUSTER_NAME == null || clusterDet.metadata.shortName.contains(tagName)) {
+                        if (clusterDet.metadata != null && clusterDet.metadata.name.equalsIgnoreCase(tagName)) {
                             // Yes, we want to use this tag.
                             targetName = clusterDet.metadata.shortName;
                             targetID = -1;
@@ -120,17 +122,19 @@ public class AprilTags {
             }
 
                 // Determine heading, range and Yaw (tag image rotation) error so we can use them to control the robot automatically.
-                double  rangeError      = targetRange - DESIRED_DISTANCE;
-                double  headingError    = targetBearing;
-                double  yawError        = targetYaw;
+        if (targetFound) {
+            double rangeError = targetRange - DESIRED_DISTANCE;
+            double headingError = targetBearing;
+            double yawError = targetYaw;
 
-                // Use the speed and turn "gains" to calculate how we want the robot to move.
-                drive  = Range.clip(rangeError * SPEED_GAIN, -MAX_AUTO_SPEED, MAX_AUTO_SPEED);
-                turn   = Range.clip(headingError * TURN_GAIN, -MAX_AUTO_TURN, MAX_AUTO_TURN) ;
-                strafe = Range.clip(-yawError * STRAFE_GAIN, -MAX_AUTO_STRAFE, MAX_AUTO_STRAFE);
+            // Use the speed and turn "gains" to calculate how we want the robot to move.
+            drive = Range.clip(rangeError * SPEED_GAIN, -MAX_AUTO_SPEED, MAX_AUTO_SPEED);
+            turn = Range.clip(headingError * TURN_GAIN, -MAX_AUTO_TURN, MAX_AUTO_TURN);
+            strafe = Range.clip(-yawError * STRAFE_GAIN, -MAX_AUTO_STRAFE, MAX_AUTO_STRAFE);
 
             // Apply desired axes motions to the drivetrain.
             moveRobot(drive, strafe, turn);
+        }
 
     }
 
@@ -163,7 +167,7 @@ public class AprilTags {
     /**
      * Initialize the AprilTag processor.
      */
-    private void initAprilTag() {
+    public void initAprilTag() {
         // Create the AprilTag processor by using a builder.
         aprilTag = new AprilTagProcessor.Builder().build();
 
@@ -182,6 +186,7 @@ public class AprilTags {
                 .addProcessor(aprilTag)
                 .build();
 
+        setManualExposure(6, 250);
     }
 
     private void    setManualExposure(int exposureMS, int gain) {

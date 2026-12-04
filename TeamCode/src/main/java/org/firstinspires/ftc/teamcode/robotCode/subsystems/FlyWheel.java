@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.robotCode.subsystems;
 
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -30,6 +31,8 @@ public class FlyWheel {
 
         flyWheelNec = hardwareMap.get(DcMotor.class, "flyWheelNec");
         flyWheelNec.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        flyWheelNec.setDirection(DcMotorSimple.Direction.REVERSE);
+
 
 //        polGate = hardwareMap.get(Servo.class, "polGate");
 //        necGate = hardwareMap.get(Servo.class, "necGate");
