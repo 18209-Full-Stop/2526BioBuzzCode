@@ -17,7 +17,6 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 import org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 
 
 import java.util.List;
@@ -181,6 +180,7 @@ public class AprilTags {
         aprilTag.setDecimation(2);
 
         // Create the vision portal by using a builder.
+
         visionPortal = new VisionPortal.Builder()
                 .setCamera(hardwareMap.get(WebcamName.class, "Webcam 1"))
                 .addProcessor(aprilTag)
