@@ -8,9 +8,11 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
+
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
@@ -19,7 +21,7 @@ import org.firstinspires.ftc.teamcode.robotCode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.robotCode.subsystems.FlyWheel;
 
 @Autonomous
-public class shootBlue extends LinearOpMode{
+public class shootBlue extends LinearOpMode {
 
     private Follower follower;
 
@@ -40,7 +42,8 @@ public class shootBlue extends LinearOpMode{
         return sequential(
                 follow(follower, path1()),
                 follow(follower, path2()),
-                follow(follower, path3())
+                follow(follower, path3()),
+                follow(follower, path4())
         );
     }
 
