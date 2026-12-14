@@ -15,6 +15,7 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robotCode.subsystems.Intake;
@@ -22,15 +23,16 @@ import org.firstinspires.ftc.teamcode.robotCode.subsystems.FlyWheel;
 
 @Autonomous
 public class shootBlue extends LinearOpMode {
-
     //Motors
     public Intake intake;
     public FlyWheel flyWheel;
-
     private Follower follower;
 
-    private final PoseFactory poseFactory = PoseFactory.degrees();
+    //Timers
+    public ElapsedTime runtime = new ElapsedTime();
 
+    //Points
+    private final PoseFactory poseFactory = PoseFactory.degrees();
     private final Pose start = poseFactory.of(127.2333, 7.8489, 90);
     private final Pose path1 = poseFactory.of(125.9911, 82.0575, 90);
     private final Pose point2Start = poseFactory.of(125.9911, 82.0575, 90);
@@ -46,10 +48,32 @@ public class shootBlue extends LinearOpMode {
         return sequential(
                 follow(follower, path1()),
                 follow(follower, path2()),
+                shoot,
                 follow(follower, path3()),
                 follow(follower, path4())
         );
     }
+
+    Command shoot = Command.build()
+            .setStart(() -> {
+                intake.polGateClose();
+                intake.necGateClose();
+                runtime.reset();
+            })
+            .setExecute(() -> {
+                flyWheel.setPowerPol(0.7);
+                if (runtime.seconds() >= 1.0){
+                    intake.polGateOpen();
+                };
+            })
+            .setDone(() -> runtime.seconds() >= 2.0)
+            .setEnd(endCondition -> {
+                runtime.reset();
+                flyWheel.setPowerPol(0);
+                intake.polGateClose();
+            })
+            .requiring(intake, flyWheel);
+
 
     // test2
 
