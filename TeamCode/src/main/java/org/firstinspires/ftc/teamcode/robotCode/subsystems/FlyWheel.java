@@ -19,7 +19,7 @@ public class FlyWheel {
 
     //Timers, variables
     public ElapsedTime runtime = new ElapsedTime();
-    private Timer flyWheelTimer;
+    private final Timer flyWheelTimer = new Timer();
     public boolean isLaunchingPol = false;
     public boolean isLaunchingNec = false;
     public boolean isOpenPol = false;
@@ -43,16 +43,13 @@ public class FlyWheel {
                     intake.necGateClose();
                 })
                 .setExecute(() -> {
-
                     if (usePol){
                         flyWheelPol.setPower(1.0);
-                        openClosePol(true, 0.5);
-                        openClosePol(false, 0.75);
+                        openClosePol(0.5, 1.0);
                     }
                     if (useNec){
                         flyWheelNec.setPower(1.0);
-                        openCloseNec(true, 0.5);
-                        openCloseNec(false, 0.75);
+                        openClosePol(0.5, 1.0);
                     }
                 })
                 .setDone(() -> runtime.seconds() >= 2.5)
@@ -71,27 +68,19 @@ public class FlyWheel {
         flyWheelPol.setPower(power);
     }
 
-    public void openClosePol(boolean direction, double seconds){
-        if (direction){
-            if (flyWheelTimer.get(TimeUnit.SECONDS) >= seconds){
-                intake.polGateOpen();
-            }
-        } else{
-            if (flyWheelTimer.get(TimeUnit.SECONDS) >= seconds){
-                intake.polGateClose();
-            }
+    public void openClosePol(double secondsOpen, double secondsClose){
+        if (flyWheelTimer.get(TimeUnit.SECONDS) >= secondsClose){
+            intake.polGateClose();
+        } else if (flyWheelTimer.get(TimeUnit.SECONDS) >= secondsOpen){
+            intake.polGateOpen();
         }
     }
 
-    public void openCloseNec(boolean direction, double seconds){
-        if (direction){
-            if (flyWheelTimer.get(TimeUnit.SECONDS) >= seconds){
-                intake.necGateOpen();
-            }
-        } else{
-            if (flyWheelTimer.get(TimeUnit.SECONDS) >= seconds){
-                intake.necGateClose();
-            }
+    public void openCloseNec(double secondsOpen, double secondsClose){
+        if (flyWheelTimer.get(TimeUnit.SECONDS) >= secondsClose){
+            intake.necGateClose();
+        } else if (flyWheelTimer.get(TimeUnit.SECONDS) >= secondsOpen){
+            intake.necGateOpen();
         }
     }
 

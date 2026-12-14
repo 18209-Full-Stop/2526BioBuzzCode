@@ -23,6 +23,10 @@ import org.firstinspires.ftc.teamcode.robotCode.subsystems.FlyWheel;
 @Autonomous
 public class shootBlue extends LinearOpMode {
 
+    //Motors
+    public Intake intake;
+    public FlyWheel flyWheel;
+
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
@@ -51,6 +55,10 @@ public class shootBlue extends LinearOpMode {
 
     @Override
     public void runOpMode() {
+        //Initializing motors
+        intake = new Intake(hardwareMap);
+        flyWheel = new FlyWheel(hardwareMap);
+
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
