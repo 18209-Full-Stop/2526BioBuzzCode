@@ -104,6 +104,9 @@ public class RED extends OpMode{
             intake.necGateClose();
         }
 
+        if(gamepad1.left_trigger >= 0.5){
+            flyWheel.openGate();
+        }
 
         //PedroPathing drive
         DrivePowers powers = ManualDrive.fieldCentric( //working now

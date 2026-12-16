@@ -41,7 +41,7 @@ public class shootBlue extends LinearOpMode {
     private final Pose point2Control1 = poseFactory.of(0, 49.0135, 0);
     private final Pose point2Control2 = poseFactory.of(20.4529, 85.2947, 0);
     private final Pose point3Start = poseFactory.of(19.8621, 99.355, -90);
-    private final Pose point3 = poseFactory.of(9.2636, 106.9935, 270);
+    private final Pose point3 = poseFactory.of(9.3986, 106.9935, 270);
     private final Pose point3Control1 = poseFactory.of(21.9513, 108.0375, 0);
 
 
@@ -58,17 +58,18 @@ public class shootBlue extends LinearOpMode {
 
     Command shoot = Command.build()
             .setStart(() -> {
+                flyWheel.openGate();
                 intake.polGateClose();
                 intake.necGateClose();
                 runtime.reset();
             })
             .setExecute(() -> {
                 flyWheel.setPowerPol(0.7);
-                if (runtime.seconds() >= 2.6){
+                if (runtime.seconds() >= 1.8){
                     intake.polGateOpen();
                 };
             })
-            .setDone(() -> runtime.seconds() >= 2.3)
+            .setDone(() -> runtime.seconds() >= 5)
             .setEnd(endCondition -> {
                 runtime.reset();
                 flyWheel.setPowerPol(0);

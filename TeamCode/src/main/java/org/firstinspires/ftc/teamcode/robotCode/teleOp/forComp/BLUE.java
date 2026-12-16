@@ -67,9 +67,9 @@ public class BLUE extends OpMode{
         }
 
         //Resets heading when pressed
-        if (gamepad1.left_bumper){
-            follower.setPose(new Pose(follower.pose().x(), follower.pose().y(), 0));
-        }
+//        if (gamepad1.left_bumper){
+//            follower.setPose(new Pose(follower.pose().x(), follower.pose().y(), 0));
+//        }
 
         //Increments speed of pollen flywheel
         if (gamepad2.dpadUpWasPressed() && !(polSpeed >= 1.0)) {
@@ -104,6 +104,9 @@ public class BLUE extends OpMode{
             intake.necGateClose();
         }
 
+        if(gamepad1.left_bumper){
+            flyWheel.openGate();
+        }
 
         //PedroPathing drive
         DrivePowers powers = ManualDrive.fieldCentric( //working now

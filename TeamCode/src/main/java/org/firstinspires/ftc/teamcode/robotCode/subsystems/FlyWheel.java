@@ -15,7 +15,7 @@ public class FlyWheel {
     //Motors
     private DcMotor flyWheelPol;
     private DcMotor flyWheelNec;
-    private Intake intake;
+    public Servo flyWheelGate;
 
     //Timers, variables
     public ElapsedTime runtime = new ElapsedTime();
@@ -32,6 +32,8 @@ public class FlyWheel {
         flyWheelNec = hardwareMap.get(DcMotor.class, "flyWheelNec");
         flyWheelNec.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         flyWheelNec.setDirection(DcMotorSimple.Direction.REVERSE);
+
+        flyWheelGate = hardwareMap.get(Servo.class, "flyWheelGate");
     }
 
     public Command launch(boolean useNec, boolean usePol){
@@ -39,8 +41,6 @@ public class FlyWheel {
                 .setStart(() -> {
                     runtime.reset();
                     flyWheelTimer.reset();
-                    intake.polGateClose();
-                    intake.necGateClose();
                 })
                 .setExecute(() -> {
                     if (usePol){
@@ -56,9 +56,11 @@ public class FlyWheel {
                 .setEnd(endCondition -> {
                     flyWheelPol.setPower(0);
                     flyWheelNec.setPower(0);
-                    intake.necGateClose();
-                    intake.polGateClose();
                 });
+    }
+
+    public void openGate(){
+        flyWheelGate.setPosition(0.5);
     }
 
     public void setPowerNec(double power){
@@ -70,17 +72,13 @@ public class FlyWheel {
 
     public void openClosePol(double secondsOpen, double secondsClose){
         if (flyWheelTimer.get(TimeUnit.SECONDS) >= secondsClose){
-            intake.polGateClose();
         } else if (flyWheelTimer.get(TimeUnit.SECONDS) >= secondsOpen){
-            intake.polGateOpen();
         }
     }
 
     public void openCloseNec(double secondsOpen, double secondsClose){
         if (flyWheelTimer.get(TimeUnit.SECONDS) >= secondsClose){
-            intake.necGateClose();
         } else if (flyWheelTimer.get(TimeUnit.SECONDS) >= secondsOpen){
-            intake.necGateOpen();
         }
     }
 
