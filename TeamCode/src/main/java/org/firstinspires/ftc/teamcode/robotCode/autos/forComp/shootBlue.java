@@ -33,24 +33,26 @@ public class shootBlue extends LinearOpMode {
 
     //Points
     private final PoseFactory poseFactory = PoseFactory.degrees();
-    private final Pose start = poseFactory.of(127.2333, 7.8489, 90);
-    private final Pose path1 = poseFactory.of(125.9911, 82.0575, 90);
-    private final Pose point2Start = poseFactory.of(125.9911, 82.0575, 90);
-    private final Pose point2 = poseFactory.of(73.778, 121.0005, 0);
-    private final Pose point2Control1 = poseFactory.of(108.536, 136.9119, 0);
-    private final Pose point3Start = poseFactory.of(73.778, 121.0005, 0);
-    private final Pose point3 = poseFactory.of(122.3163, 115.1741, 0);
-    private final Pose point4Start = poseFactory.of(122.3163, 115.1741, 0);
-    private final Pose point4 = poseFactory.of(126.7985, 8.7199, 90);
+
+    private final Pose start = poseFactory.of(9.3986, 22.6802, 90);
+    private final Pose path1 = poseFactory.of(56.6948, 10.178, 270);
+    private final Pose point2Start = poseFactory.of(56.6948, 10.178, 270);
+    private final Pose point2 = poseFactory.of(19.8621, 99.355, -90);
+    private final Pose point2Control1 = poseFactory.of(0, 49.0135, 0);
+    private final Pose point2Control2 = poseFactory.of(20.4529, 85.2947, 0);
+    private final Pose point3Start = poseFactory.of(19.8621, 99.355, -90);
+    private final Pose point3 = poseFactory.of(9.2636, 106.9935, 270);
+    private final Pose point3Control1 = poseFactory.of(21.9513, 108.0375, 0);
+
+
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
                 follow(follower, path1()),
-                follow(follower, path2()),
                 shoot,
-                follow(follower, path3()),
-                follow(follower, path4())
+                follow(follower, path2()),
+                follow(follower, path3())
         );
     }
 
@@ -62,15 +64,16 @@ public class shootBlue extends LinearOpMode {
             })
             .setExecute(() -> {
                 flyWheel.setPowerPol(0.7);
-                if (runtime.seconds() >= 1.0){
+                if (runtime.seconds() >= 2.6){
                     intake.polGateOpen();
                 };
             })
-            .setDone(() -> runtime.seconds() >= 2.0)
+            .setDone(() -> runtime.seconds() >= 2.3)
             .setEnd(endCondition -> {
                 runtime.reset();
                 flyWheel.setPowerPol(0);
                 intake.polGateClose();
+                intake.necGateClose();
             })
             .requiring(intake, flyWheel);
 
@@ -109,20 +112,18 @@ public class shootBlue extends LinearOpMode {
     }
 
     public Path path1() {
-        return Paths.line(start, path1).constant(path1);
+        return Paths.line(start, path1).linear(start, path1);
     }
 
     public Path path2() {
-        return Paths.curve(point2Start, point2Control1, point2).linear(point2Start, point2);
+        return Paths.curve(point2Start, point2Control1, point2Control2, point2).linear(point2Start, point2);
     }
 
     public Path path3() {
-        return Paths.line(point3Start, point3).linear(point3Start, point3);
+        return Paths.curve(point3Start, point3Control1, point3).linear(point3Start, point3);
     }
-
-    public Path path4() {
-        return Paths.line(point4Start, point4).linear(point4Start, point4);
-    }
-
-
 }
+
+
+
+
