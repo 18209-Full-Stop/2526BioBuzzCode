@@ -34,15 +34,14 @@ public class shootBlue extends LinearOpMode {
     //Points
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(9.3986, 22.6802, 90);
-    private final Pose path1 = poseFactory.of(56.6948, 10.178, 270);
-    private final Pose point2Start = poseFactory.of(56.6948, 10.178, 270);
-    private final Pose point2 = poseFactory.of(19.8621, 99.355, -90);
-    private final Pose point2Control1 = poseFactory.of(0, 49.0135, 0);
-    private final Pose point2Control2 = poseFactory.of(20.4529, 85.2947, 0);
-    private final Pose point3Start = poseFactory.of(19.8621, 99.355, -90);
-    private final Pose point3 = poseFactory.of(9.3986, 106.9935, 270);
-    private final Pose point3Control1 = poseFactory.of(21.9513, 108.0375, 0);
+
+    private final Pose start = poseFactory.of(131.1502, 129.0045, -90);
+    private final Pose path1 = poseFactory.of(83.2115, 129.9088, 90);
+    private final Pose point2Start = poseFactory.of(83.2115, 129.9088, 90);
+    private final Pose point2 = poseFactory.of(130.1976, 32.8347, 90);
+    private final Pose point2Control1 = poseFactory.of(141.5, 85.1602, 0);
+    private final Pose point2Control2 = poseFactory.of(124.8638, 53.145, 0);
+
 
 
 
@@ -51,8 +50,7 @@ public class shootBlue extends LinearOpMode {
         return sequential(
                 follow(follower, path1()),
                 shoot,
-                follow(follower, path2()),
-                follow(follower, path3())
+                follow(follower, path2())
         );
     }
 
@@ -118,10 +116,6 @@ public class shootBlue extends LinearOpMode {
 
     public Path path2() {
         return Paths.curve(point2Start, point2Control1, point2Control2, point2).linear(point2Start, point2);
-    }
-
-    public Path path3() {
-        return Paths.curve(point3Start, point3Control1, point3).linear(point3Start, point3);
     }
 }
 
