@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.robotCode.autos.practice;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -34,6 +35,10 @@ public class shootBlueWithIntake extends LinearOpMode {
 
     private final Pose start = poseFactory.of(9.3986, 22.6802, 90);
     private final Pose path1 = poseFactory.of(56.6948, 10.178, 270);
+
+    private final Pose pointIntake = poseFactory.of(56.6948, 28.2152, 270);
+    private final Pose pointIntakeReturn = poseFactory.of(56.5345, 10.3807, 270);
+
     private final Pose point2Start = poseFactory.of(56.6948, 10.178, 270);
     private final Pose point2 = poseFactory.of(19.8621, 99.355, -90);
     private final Pose point2Control1 = poseFactory.of(0, 49.0135, 0);
@@ -49,7 +54,8 @@ public class shootBlueWithIntake extends LinearOpMode {
         return sequential(
                 follow(follower, path1()),
                 shoot,
-                input,
+                pathIntakeAndShoot,
+                follow(follower, pathIntakeReturn()),
                 shoot,
                 follow(follower, path2()),
                 follow(follower, path3())
@@ -93,6 +99,13 @@ public class shootBlueWithIntake extends LinearOpMode {
             })
             .requiring(intake);
 
+    Command pathIntakeAndShoot = parallel(
+            input,
+            follow(follower, pathIntake())
+    );
+
+
+
     // test2
 
     @Override
@@ -132,6 +145,14 @@ public class shootBlueWithIntake extends LinearOpMode {
 
     public Path path2() {
         return Paths.curve(point2Start, point2Control1, point2Control2, point2).linear(point2Start, point2);
+    }
+
+    public Path pathIntake() {
+        return Paths.line(path1, pointIntake).constant(pointIntake);
+    }
+
+    public Path pathIntakeReturn() {
+        return Paths.line(point2, pointIntakeReturn).constant(pointIntakeReturn);
     }
 
     public Path path3() {
