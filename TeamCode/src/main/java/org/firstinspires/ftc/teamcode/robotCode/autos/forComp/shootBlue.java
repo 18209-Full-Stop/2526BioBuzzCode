@@ -50,6 +50,8 @@ public class shootBlue extends LinearOpMode {
         return sequential(
                 follow(follower, path1()),
                 shoot,
+                input,
+                shoot,
                 follow(follower, path2())
         );
     }
@@ -75,6 +77,20 @@ public class shootBlue extends LinearOpMode {
                 intake.necGateClose();
             })
             .requiring(intake, flyWheel);
+
+    Command input = Command.build()
+            .setStart(() -> {
+                runtime.reset();
+            })
+            .setExecute(() -> {
+                intake.setPower(1);
+            })
+            .setDone(() -> runtime.seconds() >= 2)
+            .setEnd(endCondition -> {
+                intake.setPower(0);
+                runtime.reset();
+            })
+            .requiring(intake);
 
 
     // test2
