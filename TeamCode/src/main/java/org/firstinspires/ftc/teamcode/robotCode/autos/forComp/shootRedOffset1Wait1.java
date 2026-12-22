@@ -19,7 +19,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robotCode.subsystems.FlyWheel;
 import org.firstinspires.ftc.teamcode.robotCode.subsystems.Intake;
 
-@Autonomous(name = "AutoPath", group = "Autonomous")
+@Autonomous
 public class shootRedOffset1Wait1 extends LinearOpMode {
 
     private Follower follower;
