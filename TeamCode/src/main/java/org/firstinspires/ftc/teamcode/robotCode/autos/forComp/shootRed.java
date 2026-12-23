@@ -37,7 +37,6 @@ public class shootRed extends LinearOpMode {
     private final Pose start = poseFactory.of(9.3986, 22.6802, 90);
     private final Pose path1 = poseFactory.of(56.6948, 11, 270); //y used to be 10.178
     private final Pose pathForward = poseFactory.of(56.69, 24.936, 270);
-
     private final Pose point2Start = poseFactory.of(56.6948, 10.178, 270);
     private final Pose point2 = poseFactory.of(15.8621, 99.355, -90); //used to be
     private final Pose point2Control1 = poseFactory.of(0, 49.0135, 0);
@@ -48,7 +47,6 @@ public class shootRed extends LinearOpMode {
 //    private final Pose point3Start = poseFactory.of(19.8621, 99.355, -90);
 //    private final Pose point3 = poseFactory.of(9.3986, 106.9935, 270);
 //    private final Pose point3Control1 = poseFactory.of(21.9513, 108.0375, 0);
-
 
 
     // Autonomous routine
@@ -75,9 +73,10 @@ public class shootRed extends LinearOpMode {
                 })
                 .setExecute(() -> {
                     flyWheel.setPowerPol(power);
-                    if (runtime.seconds() >= 1.8){
+                    if (runtime.seconds() >= 1.8) {
                         intake.polGateOpen();
-                    };
+                    }
+                    ;
                 })
                 .setDone(() -> runtime.seconds() >= 5)
                 .setEnd(endCondition -> {
@@ -88,7 +87,8 @@ public class shootRed extends LinearOpMode {
                 })
                 .requiring(intake, flyWheel);
     }
-//    Command shoot = Command.build()
+
+    //    Command shoot = Command.build()
 //            .setStart(() -> {
 //                flyWheel.openGate();
 //                intake.polGateClose();
@@ -117,10 +117,11 @@ public class shootRed extends LinearOpMode {
                 .setExecute(() -> {
                 })
                 .setDone(() -> runtime.seconds() >= seconds)
-                .setEnd( endCondition -> {
+                .setEnd(endCondition -> {
                     runtime.reset();
                 });
     }
+
     Command input = Command.build()
             .setStart(() -> {
                 runtime.reset();

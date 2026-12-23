@@ -1,16 +1,18 @@
 package org.firstinspires.ftc.teamcode.robotCode.autos.forComp;
 
+import com.pedropathing.api.Paths;
+
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
+
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
-import com.pedropathing.api.Paths;
-import com.pedropathing.api.PoseFactory;
-import com.pedropathing.follower.Follower;
-import com.pedropathing.ivy.Command;
-import com.pedropathing.ivy.Scheduler;
-import com.pedropathing.math.Pose;
-import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -20,7 +22,7 @@ import org.firstinspires.ftc.teamcode.robotCode.subsystems.FlyWheel;
 import org.firstinspires.ftc.teamcode.robotCode.subsystems.Intake;
 
 @Autonomous
-public class shootRedOffset1Wait1 extends LinearOpMode {
+public class shootRedOffset extends LinearOpMode {
 
     private Follower follower;
     private Intake intake;
@@ -31,6 +33,7 @@ public class shootRedOffset1Wait1 extends LinearOpMode {
 
     private final Pose start = poseFactory.of(36, 9, 90);
     private final Pose path1 = poseFactory.of(56, 9, 270);
+    private final Pose pathForward = poseFactory.of(56, 25, 270);
     private final Pose point2Start = poseFactory.of(56, 9, 270);
     private final Pose point2 = poseFactory.of(20, 100, -90);
     private final Pose point2Control1 = poseFactory.of(0, 50, 0);
@@ -42,64 +45,52 @@ public class shootRedOffset1Wait1 extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                wait(15),
                 follow(follower, path1()),
-                shoot,
+                shoot(0.7),
+                follow(follower, moveForward()),
                 input,
-                shoot,
+                follow(follower, returnShoot()),
+                shoot(0.6),
                 follow(follower, path2()),
-                follow(follower, path3())
-        );
+                follow(follower, path3()));
     }
 
-    Command shoot = Command.build()
-            .setStart(() -> {
-                flyWheel.openGate();
-                intake.polGateClose();
-                intake.necGateClose();
-                runtime.reset();
-            })
-            .setExecute(() -> {
-                flyWheel.setPowerPol(0.7);
-                if (runtime.seconds() >= 1.8) {
-                    intake.polGateOpen();
-                }
-                ;
-            })
-            .setDone(() -> runtime.seconds() >= 5)
-            .setEnd(endCondition -> {
-                runtime.reset();
-                flyWheel.setPowerPol(0);
-                intake.polGateClose();
-                intake.necGateClose();
-            })
-            .requiring(intake, flyWheel);
+    Command shoot(double power) {
+        return Command.build().setStart(() -> {
+            flyWheel.openGate();
+            intake.polGateClose();
+            intake.necGateClose();
+            runtime.reset();
+        }).setExecute(() -> {
+            flyWheel.setPowerPol(power);
+            if (runtime.seconds() >= 1.8) {
+                intake.polGateOpen();
+            }
+            ;
+        }).setDone(() -> runtime.seconds() >= 5).setEnd(endCondition -> {
+            runtime.reset();
+            flyWheel.setPowerPol(0);
+            intake.polGateClose();
+            intake.necGateClose();
+        }).requiring(intake, flyWheel);
+    }
 
-    Command input = Command.build()
-            .setStart(() -> {
-                runtime.reset();
-            })
-            .setExecute(() -> {
-                intake.setPower(1);
-            })
-            .setDone(() -> runtime.seconds() >= 2)
-            .setEnd(endCondition -> {
-                intake.setPower(0);
-                runtime.reset();
-            })
-            .requiring(intake);
+    Command input = Command.build().setStart(() -> {
+        runtime.reset();
+    }).setExecute(() -> {
+        intake.setPower(1);
+    }).setDone(() -> runtime.seconds() >= 2).setEnd(endCondition -> {
+        intake.setPower(0);
+        runtime.reset();
+    }).requiring(intake);
 
     Command wait(int seconds) {
-        return Command.build()
-            .setStart(() -> {
-                runtime.reset();
-            })
-            .setExecute(() -> {
-            })
-            .setDone(() -> runtime.seconds() >= seconds)
-            .setEnd( endCondition -> {
-                runtime.reset();
-            });
+        return Command.build().setStart(() -> {
+            runtime.reset();
+        }).setExecute(() -> {
+        }).setDone(() -> runtime.seconds() >= seconds).setEnd(endCondition -> {
+            runtime.reset();
+        });
     }
 
 
@@ -144,4 +135,13 @@ public class shootRedOffset1Wait1 extends LinearOpMode {
     public Path path3() {
         return Paths.curve(point3Start, point3Control1, point3).linear(point3Start, point3);
     }
+
+    public Path moveForward() {
+        return Paths.line(path1, pathForward).linear(path1, pathForward);
+    }
+
+    public Path returnShoot() {
+        return Paths.line(pathForward, path1).linear(pathForward, path1);
+    }
+
 }
