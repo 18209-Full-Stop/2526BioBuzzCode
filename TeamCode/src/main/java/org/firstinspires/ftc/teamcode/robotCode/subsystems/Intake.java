@@ -13,6 +13,7 @@ public class Intake {
     private DcMotor intake;
     public Servo necGate;
     public Servo polGate;
+    public Servo blockPolGate;
 
     //Variables
     final double gatePosDownNec = 0;
@@ -27,6 +28,7 @@ public class Intake {
 
         necGate = hardwareMap.get(Servo.class, "necGate");
         polGate = hardwareMap.get(Servo.class, "polGate");
+        polGate = hardwareMap.get(Servo.class, "blockPolGate");
     }
 
     public Command intakeSetPower(double power) {
@@ -58,6 +60,13 @@ public class Intake {
     }
 
     public void polGateClose() {
+        polGate.setPosition(gatePosDownPol);
+    }
+
+    public void polBlockGateOpen() {
+        polGate.setPosition(gatePosUpPol);
+    }
+    public void polBlockGateClose() {
         polGate.setPosition(gatePosDownPol);
     }
 

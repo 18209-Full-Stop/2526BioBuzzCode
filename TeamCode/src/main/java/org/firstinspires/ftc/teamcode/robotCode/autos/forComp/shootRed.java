@@ -88,28 +88,8 @@ public class shootRed extends LinearOpMode {
                 })
                 .requiring(intake, flyWheel);
     }
-//    Command shoot = Command.build()
-//            .setStart(() -> {
-//                flyWheel.openGate();
-//                intake.polGateClose();
-//                intake.necGateClose();
-//                runtime.reset();
-//            })
-//            .setExecute(() -> {
-//                flyWheel.setPowerPol(0.7);
-//                if (runtime.seconds() >= 1.8){
-//                    intake.polGateOpen();
-//                };
-//            })
-//            .setDone(() -> runtime.seconds() >= 5)
-//            .setEnd(endCondition -> {
-//                runtime.reset();
-//                flyWheel.setPowerPol(0);
-//                intake.polGateClose();
-//                intake.necGateClose();
-//            })
-//            .requiring(intake, flyWheel);
-    Command wait(int seconds) {
+
+    Command wait(double seconds) {
         return Command.build()
                 .setStart(() -> {
                     runtime.reset();

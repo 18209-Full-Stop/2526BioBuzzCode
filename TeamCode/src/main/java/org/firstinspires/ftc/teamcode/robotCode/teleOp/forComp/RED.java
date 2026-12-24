@@ -67,8 +67,8 @@ public class RED extends OpMode{
         }
 
         //Resets heading when pressed
-        if (gamepad1.left_bumper){
-            follower.setPose(new Pose(follower.pose().x(), follower.pose().y(), 0));
+        if(gamepad1.left_bumper){
+            flyWheel.openGate();
         }
 
         //Increments speed of pollen flywheel
